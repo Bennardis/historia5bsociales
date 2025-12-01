@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia 5º B Sociales | Prof. Bennardis</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Merriweather', serif; }
+        
+        .reading-content p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #374151;
+            font-size: 1.1rem;
+        }
+        .reading-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        .reading-content ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .reading-content li {
+            margin-bottom: 0.5rem;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center gap-3 mb-4 md:mb-0">
+                <i class="ph ph-hourglass-high text-amber-500 text-3xl"></i>
+                <div>
+                    <h1 class="text-xl font-bold leading-none">Historia 5º B</h1>
+                    <p class="text-xs text-slate-400">E.E.S. Nº 9 "Florentino Ameghino"</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-6 text-sm font-medium">
+                <a href="#" onclick="showSection('home')" class="hover:text-amber-400 transition">Inicio</a>
+                <a href="#" onclick="showSection('units')" class="hover:text-amber-400 transition">Clases y Materiales</a>
+                <a href="#contacto" class="hover:text-amber-400 transition">Prof. Bennardis</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-8 min-h-screen">
+        
+        <!-- SECTION: HOME -->
+        <div id="home-section" class="fade-in">
+            <div class="bg-gradient-to-r from-slate-800 to-slate-700 rounded-2xl p-8 md:p-12 text-white mb-10 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 opacity-10">
+                    <i class="ph ph-globe-hemisphere-west text-9xl"></i>
+                </div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="bg-amber-500 text-slate-900 text-xs font-bold px-2 py-1 rounded uppercase tracking-wide">Ciclo Lectivo 2025</span>
+                    <h2 class="text-3xl md:text-5xl font-bold mt-4 mb-6">Bienvenidos a Historia</h2>
+                    <p class="text-slate-200 text-lg mb-8 leading-relaxed">
+                        Este año analizaremos los procesos sociales, políticos y económicos que configuraron el mundo contemporáneo y su impacto en Argentina. Desde la crisis del modelo agroexportador hasta los desafíos del siglo XXI.
+                    </p>
+                    <button onclick="showSection('units')" class="bg-white text-slate-900 px-6 py-3 rounded-lg font-bold hover:bg-amber-400 transition flex items-center gap-2">
+                        Ver Planificación y Materiales <i class="ph ph-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Intensificación Card -->
+                <div onclick="filterUnits('intensificacion')" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 cursor-pointer card-hover group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-amber-100 text-amber-600 rounded-lg group-hover:bg-amber-600 group-hover:text-white transition">
+                            <i class="ph ph-lightning text-2xl"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400">MARZO 2025</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Período de Intensificación</h3>
+                    <p class="text-sm text-slate-500">Repaso de contenidos de 4º año: Modelo Agroexportador, Guerras Mundiales y Radicalismo.</p>
+                </div>
+
+                <!-- Syllabus Card -->
+                <div onclick="openModal('syllabus')" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 cursor-pointer card-hover group">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-blue-100 text-blue-600 rounded-lg group-hover:bg-blue-600 group-hover:text-white transition">
+                            <i class="ph ph-books text-2xl"></i>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400">ANUAL</span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Planificación Anual</h3>
+                    <p class="text-sm text-slate-500">Consulta las 10 unidades didácticas, los criterios de evaluación y la bibliografía.</p>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="ph ph-clock-counter-clockwise text-slate-400"></i> Últimos Temas
+                    </h3>
+                    <ul class="space-y-3">
+                        <li class="text-sm border-b pb-2">
+                            <a href="#" onclick="openContent('ray-dalio')" class="text-blue-600 hover:underline font-medium">Ciclos de los Imperios (Ray Dalio)</a>
+                            <span class="block text-xs text-slate-400 mt-1">Material teórico</span>
+                        </li>
+                        <li class="text-sm border-b pb-2">
+                            <a href="#" onclick="openContent('menemismo')" class="text-blue-600 hover:underline font-medium">Gobierno de Carlos Menem</a>
+                            <span class="block text-xs text-slate-400 mt-1">Unidad 9 - Neoliberalismo</span>
+                        </li>
+                        <li class="text-sm">
+                            <a href="#" onclick="openContent('plan-condor')" class="text-blue-600 hover:underline font-medium">El Plan Cóndor</a>
+                            <span class="block text-xs text-slate-400 mt-1">Unidad 4 - Dictaduras</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: UNITS / CLASSES -->
+        <div id="units-section" class="hidden">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-slate-800">Material de Estudio y Clases</h2>
+                
+                <!-- Search & Filter -->
+                <div class="flex gap-2 mt-4 md:mt-0 w-full md:w-auto">
+                    <div class="relative w-full md:w-64">
+                        <input type="text" id="searchInput" placeholder="Buscar tema (ej: Perón, Guerra Fría)..." class="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500">
+                        <i class="ph ph-magnifying-glass absolute left-3 top-2.5 text-slate-400"></i>
+                    </div>
+                    <select id="unitFilter" onchange="filterContent()" class="border rounded-lg px-4 py-2 bg-white focus:outline-none focus:border-blue-500">
+                        <option value="all">Todas las Unidades</option>
+                        <option value="intensificacion">Intensificación</option>
+                        <option value="u1">U1: Economía Arg.</option>
+                        <option value="u2">U2: Peronismo</option>
+                        <option value="u3">U3: Guerra Fría</option>
+                        <option value="u4">U4: Dictaduras</option>
+                        <option value="u6">U6: Descolonización</option>
+                        <option value="u9">U9: Democracia y Neoliberalismo</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="content-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Content will be injected here via JS -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="contacto" class="bg-slate-900 text-slate-400 py-10 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-4">
+                <i class="ph ph-student text-4xl text-amber-500"></i>
+            </div>
+            <p class="text-white font-medium text-lg">Profesor Bennardis Jonatan</p>
+            <p class="mb-6">Historia 5º B Sociales | Ciclo Lectivo 2025</p>
+            <div class="flex justify-center gap-4 text-sm">
+                <span><i class="ph ph-map-pin"></i> E.E.S. Nº 9 "Florentino Ameghino"</span>
+            </div>
+            <p class="text-xs mt-8 text-slate-600">&copy; 2025 Aula Virtual Historia.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL FOR READING CONTENT -->
+    <div id="readingModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex justify-center items-start overflow-y-auto pt-4 pb-10 px-4">
+        <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl relative">
+            
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-white/95 backdrop-blur z-10 px-8 py-5 border-b flex justify-between items-center rounded-t-2xl">
+                <div>
+                    <span id="modal-category" class="text-xs font-bold text-blue-600 uppercase tracking-wider">Unidad X</span>
+                    <h2 id="modal-title" class="text-2xl font-bold text-slate-800 mt-1">Título del Documento</h2>
+                </div>
+                <button onclick="closeModal()" class="p-2 hover:bg-slate-100 rounded-full transition">
+                    <i class="ph ph-x text-2xl text-slate-500"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div id="modal-body" class="p-8 md:p-12 reading-content">
+                <!-- Injected Text Goes Here -->
+            </div>
+
+            <!-- Modal Footer (Activities) -->
+            <div class="bg-slate-50 px-8 py-8 rounded-b-2xl border-t">
+                <h4 class="text-lg font-bold flex items-center gap-2 mb-4 text-slate-700">
+                    <i class="ph ph-pencil-simple text-amber-500"></i> Actividades Propuestas
+                </h4>
+                <div id="modal-activities" class="text-sm text-slate-600 space-y-2">
+                    <!-- Activities Injected Here -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // DATA STORE (Extracted from your PDFs)
+        const materials = [
+            {
+                id: "intensificacion-1",
+                unit: "intensificacion",
+                title: "Propuesta Pedagógica Marzo 2025",
+                summary: "Fundamentación y contenidos a trabajar durante el período de repaso.",
+                content: `
+                    <h3>Fundamentación</h3>
+                    <p>Durante el mes de marzo se desarrollará un período de repaso e intensificación que abordará contenidos trabajados en cuarto año, con el objetivo de consolidar aprendizajes previos y establecer los vínculos necesarios con los ejes centrales del programa de quinto. Esta instancia tiene un carácter doble: por un lado, brinda apoyo a los y las estudiantes que presentan trayectorias educativas discontinuas o con dificultades; por otro, permite profundizar y resignificar los contenidos.</p>
+                    
+                    <h3>Contenidos a trabajar</h3>
+                    <ul>
+                        <li><strong>El Modelo Agroexportador argentino:</strong> estructura económica, actores sociales, desigualdades.</li>
+                        <li><strong>La Primera y la Segunda Guerra Mundial:</strong> causas, desarrollo y consecuencias globales.</li>
+                        <li><strong>Gobiernos radicales (1916-1930):</strong> reformas, conflictos sociales y tensiones políticas.</li>
+                        <li><strong>El golpe de 1930:</strong> ruptura institucional y comienzo de la década infame.</li>
+                        <li><strong>La crisis de 1929:</strong> causas, impacto mundial y respuestas estatales.</li>
+                    </ul>
+                `,
+                activities: [
+                    "Elaboración de cuadros comparativos y líneas de tiempo.",
+                    "Análisis de fuentes visuales.",
+                    "Discusiones guiadas sobre los procesos históricos."
+                ]
+            },
+            {
+                id: "isi-agroexportador",
+                unit: "u1",
+                title: "Salida del Modelo Agroexportador e Industrialización",
+                summary: "Análisis del fin del modelo primario y el surgimiento del ISI.",
+                content: `
+                    <h3>La crisis del modelo y el inicio de la ISI</h3>
+                    <p>La salida del Modelo Agroexportador en Argentina y el proceso de industrialización por sustitución de importaciones (ISI) no fueron resultado de una planificación deliberada inicial, sino consecuencia de las limitaciones estructurales del capitalismo periférico y las crisis del mercado mundial (Primera Guerra Mundial y Crisis del 29).</p>
+                    <p>Con la crisis del ‘30, Argentina enfrentó una caída drástica de sus exportaciones. La oligarquía intentó mantener privilegios (Pacto Roca-Runciman), pero la falta de divisas obligó a producir internamente lo que antes se importaba. El Estado comenzó a intervenir más activamente para sostener el empleo y consumo.</p>
+                    <h3>El rol del Peronismo</h3>
+                    <p>El ascenso del peronismo en 1946 consolidó la industrialización ampliando derechos laborales y fortaleciendo el mercado interno (IAPI, nacionalización de servicios), aunque no logró superar la dependencia tecnológica y de insumos importados, generando ciclos de "stop and go" en la economía.</p>
+                `,
+                activities: [
+                    "¿Cuáles fueron las principales razones que llevaron al agotamiento del Modelo Agroexportador?",
+                    "¿Cómo influyó la crisis de 1929 en el inicio del proceso de industrialización?",
+                    "¿Cuáles fueron las limitaciones del modelo de industrialización impulsado por el peronismo?"
+                ]
+            },
+            {
+                id: "libertadora",
+                unit: "u4",
+                title: "La Revolución Libertadora (1955)",
+                summary: "Represión, liberalismo económico y proscripción del peronismo.",
+                content: `
+                    <h3>El Golpe y sus justificaciones</h3>
+                    <p>El golpe de 1955, autodenominado "Revolución Libertadora", derrocó a Perón bajo una retórica de "cruzada moral" contra el autoritarismo. Sin embargo, impuso un régimen represivo y políticas liberales que buscaron desmantelar el modelo social previo.</p>
+                    <h3>Política Económica y Represión</h3>
+                    <p>Se eliminaron controles de precios, se congelaron salarios y se devaluó la moneda, beneficiando al sector agroexportador. Argentina ingresó al FMI en 1956. En lo político, se proscribió al peronismo, se intervino la CGT y se prohibió toda simbología peronista (Decreto 4161). Esto generó la "Resistencia Peronista".</p>
+                `,
+                activities: [
+                    "¿Qué medidas represivas implementó el gobierno de la Revolución Libertadora?",
+                    "¿Qué políticas económicas liberales se aplicaron y cuáles fueron sus consecuencias?",
+                    "¿Cuál fue el legado político de este proceso?"
+                ]
+            },
+            {
+                id: "frondizi",
+                unit: "u1",
+                title: "El Desarrollismo: Frondizi (1958-1962)",
+                summary: "Logros, contradicciones y la batalla del petróleo.",
+                content: `
+                    <h3>Los pilares del Desarrollismo</h3>
+                    <p>Arturo Frondizi intentó modernizar la estructura económica superando el modelo ISI simple hacia uno de industrias básicas. Sus tres pilares fueron:</p>
+                    <ul>
+                        <li><strong>Atracción de capital extranjero:</strong> Ley de Inversiones Extranjeras para radicación de empresas (automotrices, químicas).</li>
+                        <li><strong>Integración de industria pesada:</strong> Acero (SOMISA) y Petróleo (contratos petroleros para autoabastecimiento).</li>
+                        <li><strong>Modernización tecnológica:</strong> Infraestructura vial y energética.</li>
+                    </ul>
+                    <h3>Contradicciones</h3>
+                    <p>A pesar del crecimiento en sectores clave, la política generó dependencia de insumos importados y remisión de utilidades. Políticamente, Frondizi gobernó bajo la presión militar y con el peronismo proscrito (pese al pacto inicial con Perón), lo que llevó finalmente a su derrocamiento en 1962.</p>
+                `,
+                activities: [
+                    "¿Cuáles fueron los tres pilares principales del modelo desarrollista?",
+                    "¿Qué sectores industriales crecieron significativamente?",
+                    "¿Qué factores llevaron al derrocamiento de Frondizi?"
+                ]
+            },
+            {
+                id: "ray-dalio",
+                unit: "u1",
+                title: "Teoría: Ciclos Históricos de los Imperios (Ray Dalio)",
+                summary: "Análisis del ascenso y caída de las potencias hegemónicas.",
+                content: `
+                    <h3>El Modelo de Dalio</h3>
+                    <p>Ray Dalio identifica un patrón en los últimos 500 años donde los imperios (Español, Neerlandés, Británico, Estadounidense) atraviesan fases de: surgimiento, auge, cúspide y declive. Las variables claves son: educación, competitividad, poder militar, moneda de reserva y deuda.</p>
+                    <h3>Comparación con otros autores</h3>
+                    <p>Mientras Dalio se enfoca en métricas de productividad y deuda, autores marxistas (como Arrighi o Wallerstein) explican estos ciclos mediante la acumulación de capital y la lucha de clases. Claudio Katz, por ejemplo, sugiere que la decadencia de EE.UU. no implica necesariamente un reemplazo inmediato por China, sino una reconfiguración imperialista compartida.</p>
+                `,
+                activities: [
+                    "¿Qué factores señala Dalio como determinantes en el ascenso y caída?",
+                    "¿Qué diferencias existen con la interpretación de Marx o Arrighi?",
+                    "Analizar la tabla de imperios: ¿Qué patrones comunes se observan?"
+                ]
+            },
+            {
+                id: "plan-condor",
+                unit: "u4",
+                title: "El Plan Cóndor en el Cono Sur",
+                summary: "Coordinación represiva entre las dictaduras latinoamericanas.",
+                content: `
+                    <h3>Definición y Contexto</h3>
+                    <p>Implementado formalmente desde 1975, el Plan Cóndor fue una red de coordinación represiva entre las dictaduras de Argentina, Chile, Uruguay, Paraguay, Bolivia y Brasil. Su objetivo era perseguir y eliminar opositores políticos sin importar las fronteras.</p>
+                    <h3>El Rol de EE.UU.</h3>
+                    <p>En el marco de la Guerra Fría y la Doctrina de Seguridad Nacional, EE.UU. proveyó entrenamiento (Escuela de las Américas), logística y apoyo de inteligencia (CIA) para combatir lo que consideraban la "amenaza comunista".</p>
+                    <h3>Consecuencias</h3>
+                    <p>El plan dejó miles de desaparecidos y asesinados, destruyó el tejido social y facilitó la imposición de modelos económicos neoliberales en la región.</p>
+                `,
+                activities: [
+                    "¿Por qué se afirma que el Plan Cóndor es la culminación de la Doctrina Monroe?",
+                    "¿Qué relación existe entre el terrorismo de Estado y los cambios económicos?",
+                    "Investigar el rol de la Escuela de las Américas."
+                ]
+            },
+            {
+                id: "guerra-fria",
+                unit: "u3",
+                title: "La Guerra Fría y Descolonización",
+                summary: "El mundo bipolar y los procesos de liberación en Asia y África.",
+                content: `
+                    <h3>Un mundo dividido</h3>
+                    <p>Tras 1945, el mundo se dividió en dos bloques: Capitalista (liderado por EE.UU.) y Comunista (liderado por la URSS). Se caracterizó por una tensión permanente sin enfrentamiento directo entre las potencias, pero con conflictos periféricos (Corea, Vietnam).</p>
+                    <h3>Descolonización</h3>
+                    <p>En este contexto, Asia y África iniciaron procesos de independencia:</p>
+                    <ul>
+                        <li><strong>India:</strong> Liderada por Gandhi mediante la desobediencia civil (independencia en 1947).</li>
+                        <li><strong>Indochina (Vietnam):</strong> Lucha armada liderada por Ho Chi Minh contra Francia y luego EE.UU.</li>
+                        <li><strong>Argelia:</strong> Guerra sangrienta de liberación contra el colonialismo francés (Frente de Liberación Nacional).</li>
+                    </ul>
+                `,
+                activities: [
+                    "Realizar una cronología de la Guerra Fría.",
+                    "Describir el proceso de independencia de la India.",
+                    "Explicar la influencia de Frantz Fanon y Sartre en el pensamiento anticolonial."
+                ]
+            },
+            {
+                id: "menemismo",
+                unit: "u9",
+                title: "El Gobierno de Carlos Menem (Los 90)",
+                summary: "Neoliberalismo, Convertibilidad y Privatizaciones.",
+                content: `
+                    <h3>Contexto y Reformas</h3>
+                    <p>Asumiendo en plena hiperinflación (1989), Menem aplicó un programa neoliberal estricto alineado con el Consenso de Washington. Las leyes clave fueron la Ley de Reforma del Estado y la Ley de Emergencia Económica.</p>
+                    <h3>La Convertibilidad y Privatizaciones</h3>
+                    <p>El ministro Cavallo implementó el "1 a 1" (1 peso = 1 dólar) para frenar la inflación. Esto se financió mediante endeudamiento y la venta masiva de empresas estatales (YPF, Aerolíneas, Teléfonos, Ferrocarriles). Aunque hubo estabilidad inicial y modernización de servicios, el costo fue una desindustrialización masiva, aumento del desempleo estructural y un endeudamiento externo que culminaría en la crisis de 2001.</p>
+                `,
+                activities: [
+                    "¿Qué papel cumplió la Ley de Reforma del Estado?",
+                    "¿Cómo afectó la convertibilidad a la industria nacional?",
+                    "¿Qué efectos sociales tuvo el neoliberalismo en los 90?"
+                ]
+            }
+        ];
+
+        // RENDER FUNCTIONS
+        function renderCards(filter = 'all') {
+            const grid = document.getElementById('content-grid');
+            grid.innerHTML = '';
+
+            const filteredMaterials = filter === 'all' 
+                ? materials 
+                : materials.filter(m => m.unit === filter || (filter === 'intensificacion' && m.unit === 'intensificacion'));
+
+            // Search filtering
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const finalMaterials = filteredMaterials.filter(m => 
+                m.title.toLowerCase().includes(searchTerm) || 
+                m.summary.toLowerCase().includes(searchTerm)
+            );
+
+            if(finalMaterials.length === 0) {
+                grid.innerHTML = `<div class="col-span-3 text-center py-10 text-slate-400">No se encontraron materiales.</div>`;
+                return;
+            }
+
+            finalMaterials.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-6 rounded-xl shadow-sm border border-slate-200 hover:shadow-md transition cursor-pointer flex flex-col h-full';
+                card.onclick = () => openModalContent(item);
+                
+                let unitBadgeColor = 'bg-slate-100 text-slate-600';
+                if(item.unit === 'intensificacion') unitBadgeColor = 'bg-amber-100 text-amber-700';
+                if(item.unit === 'u4' || item.unit === 'u9') unitBadgeColor = 'bg-red-50 text-red-600';
+                if(item.unit === 'u1' || item.unit === 'u2') unitBadgeColor = 'bg-blue-50 text-blue-600';
+
+                let unitLabel = item.unit === 'intensificacion' ? 'INTENSIFICACIÓN' : item.unit.toUpperCase();
+
+                card.innerHTML = `
+                    <div class="flex justify-between mb-4">
+                        <span class="text-xs font-bold px-2 py-1 rounded ${unitBadgeColor}">${unitLabel}</span>
+                        <i class="ph ph-read-cv-logo text-xl text-slate-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2 leading-tight">${item.title}</h3>
+                    <p class="text-sm text-slate-500 mb-4 flex-grow">${item.summary}</p>
+                    <div class="text-blue-600 text-sm font-semibold flex items-center gap-1 mt-auto">
+                        Leer Material <i class="ph ph-arrow-right"></i>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // NAVIGATION LOGIC
+        function showSection(sectionId) {
+            document.getElementById('home-section').classList.add('hidden');
+            document.getElementById('units-section').classList.add('hidden');
+            document.getElementById(sectionId + '-section').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function filterUnits(unit) {
+            showSection('units');
+            document.getElementById('unitFilter').value = unit;
+            renderCards(unit);
+        }
+
+        function filterContent() {
+            const unit = document.getElementById('unitFilter').value;
+            renderCards(unit);
+        }
+
+        function openContent(id) {
+            const item = materials.find(m => m.id === id);
+            if(item) openModalContent(item);
+        }
+
+        // MODAL LOGIC
+        function openModalContent(item) {
+            document.getElementById('modal-category').innerText = item.unit === 'intensificacion' ? 'PERÍODO DE INTENSIFICACIÓN' : item.unit.toUpperCase();
+            document.getElementById('modal-title').innerText = item.title;
+            document.getElementById('modal-body').innerHTML = item.content;
+            
+            const activitiesContainer = document.getElementById('modal-activities');
+            activitiesContainer.innerHTML = '';
+            
+            if(item.activities && item.activities.length > 0) {
+                item.activities.forEach((act, index) => {
+                    activitiesContainer.innerHTML += `<div class="p-3 bg-white border rounded mb-2 shadow-sm">${index + 1}. ${act}</div>`;
+                });
+            } else {
+                activitiesContainer.innerHTML = '<p>No hay actividades específicas para este texto. Tomar apuntes generales.</p>';
+            }
+
+            const modal = document.getElementById('readingModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openModal(type) {
+            if (type === 'syllabus') {
+                const item = {
+                    unit: "Planificación",
+                    title: "Planificación Anual 2025",
+                    content: `
+                        <h3>Fundamentación</h3>
+                        <p>La enseñanza de la Historia en 5º año busca recuperar los procesos sociales, políticos y económicos que marcaron la configuración del mundo contemporáneo. Se trabajará articulando escalas temporales y espaciales, fomentando el pensamiento crítico.</p>
+                        <h3>Unidades Didácticas</h3>
+                        <ul class="space-y-2">
+                            <li><strong>U1:</strong> Historia económica argentina hasta 1955.</li>
+                            <li><strong>U2:</strong> El peronismo (1945-1955).</li>
+                            <li><strong>U3:</strong> La Guerra Fría y el nuevo orden mundial.</li>
+                            <li><strong>U4:</strong> Dictaduras argentinas (1955-1983).</li>
+                            <li><strong>U5:</strong> América Latina en el siglo XX.</li>
+                            <li><strong>U6:</strong> Descolonización de Asia y África.</li>
+                            <li><strong>U7:</strong> Revolución China, Corea y Vietnam.</li>
+                            <li><strong>U8:</strong> Allende y Pinochet.</li>
+                            <li><strong>U9:</strong> Democracia argentina y crisis de 2001.</li>
+                            <li><strong>U10:</strong> Caída del Muro y fin de la URSS.</li>
+                        </ul>
+                        <h3>Criterios de Evaluación</h3>
+                        <p>Se valorará la identificación de causas/consecuencias, el análisis de fuentes, la participación en debates y la relación entre procesos nacionales e internacionales.</p>
+                    `,
+                    activities: ["Leer el programa completo.", "Identificar los temas de interés personal."]
+                };
+                openModalContent(item);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('readingModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // CLOSE MODAL ON OUTSIDE CLICK
+        document.getElementById('readingModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // SEARCH LISTENER
+        document.getElementById('searchInput').addEventListener('input', () => {
+            const currentFilter = document.getElementById('unitFilter').value;
+            renderCards(currentFilter);
+        });
+
+        // INIT
+        renderCards();
+
+    </script>
+    
+    <style>
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</body>
+</html>
